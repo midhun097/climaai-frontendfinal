@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+const apiurl = process.env.REACT_APP_BACKEND_URL;
 
 const LoginPage = () => {
   const [identifier, setIdentifier] = useState(""); // username or email
@@ -17,7 +18,7 @@ const LoginPage = () => {
         password: password,
       };
 
-      const res = await fetch("http://127.0.0.1:8000/api/accounts/token/", {
+      const res = await fetch(`${apiurl}/api/accounts/token/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

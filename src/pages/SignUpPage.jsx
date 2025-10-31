@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/Footer";
-
+const apiurl = process.env.REACT_APP_BACKEND_URL;
 const SignUpPage = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -29,7 +29,7 @@ const SignUpPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/accounts/signup/", {
+      const response = await fetch(`${apiurl}/api/accounts/signup/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

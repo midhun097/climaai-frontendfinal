@@ -3,7 +3,7 @@ import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/navbar";
 import Footer from "../components/Footer";
-
+const apiurl = process.env.REACT_APP_BACKEND_URL;
 const HomePage = () => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -64,7 +64,7 @@ const HomePage = () => {
     formData.append("image", snapshot.file);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/recognize/", {
+      const res = await fetch(`${apiurl}/api/recognize/`, {
         method: "POST",
         body: formData,
       });

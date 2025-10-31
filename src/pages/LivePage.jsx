@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/Footer";
-
+const apiurl = process.env.REACT_APP_BACKEND_URL;
 function LivePage() {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -64,7 +64,7 @@ function LivePage() {
     formData.append("image", selectedImage.file);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/recognize/predict_weather/", {
+      const response = await fetch(`${apiurl}/api/recognize/predict_weather/`, {
         method: "POST",
         body: formData,
       });
